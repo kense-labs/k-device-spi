@@ -1,4 +1,4 @@
-namespace core;
+namespace device_spi_core;
 
 import std;
 

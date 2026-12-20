@@ -1,7 +1,7 @@
 namespace device_spi;
 
 import std;
-import .internal.core;
+import .internal.device_spi_core;
 
 struct SpiDevice {
     cs_active: bool = true,
@@ -22,7 +22,7 @@ fn spi_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn transfer_bytes(dev: const SpiDevice&, tx: const u8[:], rx_cap: i64) -> SpiTransfer {
-    if !dev.cs_active || !core::spi_mode_ok(dev.mode) {
+    if !dev.cs_active || !device_spi_core::spi_mode_ok(dev.mode) {
         return SpiTransfer { ok: false, rc: 1, .. };
     }
     if tx.len == 0 || tx.len != rx_cap {
