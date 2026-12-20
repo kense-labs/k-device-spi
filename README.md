@@ -1,6 +1,6 @@
 # k-device-spi
 
-K1128 · 同步外设接口 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1128 · 同步外设接口 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 SPI 同步外设全双工传输器，校验片选（CS）有效、SPI 模式 0..3、发送/接收缓冲等长并回环传输字节。
 
@@ -11,7 +11,7 @@ SPI 同步外设全双工传输器，校验片选（CS）有效、SPI 模式 0..
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import device_spi;`：
 
 ```sh
-k add kense-labs/k-device-spi --version "^0.1.0"
+k add kense-labs/k-device-spi --version "^0.1.1"
 k lock
 k audit
 ```
