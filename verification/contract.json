@@ -1,0 +1,8 @@
+{
+  "scope": "SPI 同步外设全双工传输器，校验片选（CS）有效、SPI 模式 0..3、发送/接收缓冲等长并回环传输字节。",
+  "domain": "片选激活、SPI 模式 0..4 与发送/接收长度组合共 36 组全双工传输校验。",
+  "mutant": [
+    "    if tx.len == 0 || tx.len != rx_cap {",
+    "    if tx.len == 0 || tx.len > rx_cap {"
+  ]
+}
