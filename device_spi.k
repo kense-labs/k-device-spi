@@ -15,13 +15,13 @@ struct SpiTransfer {
     checksum: i64  = 0,
 }
 
-fn spi_diagnostic(rc: i64) -> const u8[:] {
+inline fn spi_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "SPI chip-select inactive or invalid SPI mode"; }
     return "SPI TX/RX buffers must be non-empty and equal length";
 }
 
-fn transfer_bytes(dev: const SpiDevice&, tx: const u8[:], rx_cap: i64) -> SpiTransfer {
+inline fn transfer_bytes(dev: const SpiDevice&, tx: const u8[:], rx_cap: i64) -> SpiTransfer {
     if !dev.cs_active || !device_spi_core::spi_mode_ok(dev.mode) {
         return SpiTransfer { ok: false, rc: 1, .. };
     }
